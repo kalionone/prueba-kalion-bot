@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Cookies - Kalion One</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="shortcut icon" href="images/k1_morado.png">
+  <style>
+    .legal-page {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0B1020 0%, #1a1a2e 100%);
+      padding: 2rem 0;
+    }
+    
+    .legal-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    
+    .legal-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-top: 2rem;
+    }
+    
+    .legal-header h1 {
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .legal-header p {
+      color: #9ca3af;
+      font-size: 1rem;
+    }
+    
+    .legal-content {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 3rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    .legal-content h2 {
+      color: white;
+      font-size: 1.75rem;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid rgba(139, 92, 246, 0.3);
+    }
+    
+    .legal-content h2:first-child {
+      margin-top: 0;
+    }
+    
+    .legal-content h3 {
+      color: #e5e7eb;
+      font-size: 1.25rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .legal-content p {
+      color: #d1d5db;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    
+    .legal-content ul, .legal-content ol {
+      color: #d1d5db;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+    }
+    
+    .legal-content li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .legal-content strong {
+      color: white;
+      font-weight: 600;
+    }
+    
+    .legal-content a {
+      color: #8b5cf6;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    .legal-content a:hover {
+      color: #6366f1;
+      text-decoration: underline;
+    }
+    
+    .info-box {
+      background: rgba(139, 92, 246, 0.1);
+      border-left: 4px solid #8b5cf6;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 1.5rem 0;
+    }
+    
+    .info-box p {
+      margin: 0.5rem 0;
+    }
+    
+    .info-box p:first-child {
+      margin-top: 0;
+    }
+    
+    .info-box p:last-child {
+      margin-bottom: 0;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #8b5cf6;
+      text-decoration: none;
+      margin-bottom: 2rem;
+      transition: all 0.2s ease;
+    }
+    
+    .back-link:hover {
+      color: #6366f1;
+      transform: translateX(-4px);
+    }
+    
+    .table-container {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    th {
+      background: rgba(139, 92, 246, 0.2);
+      color: white;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    
+    td {
+      padding: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d1d5db;
+      font-size: 0.9rem;
+    }
+    
+    .cookie-type {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .cookie-type.technical {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+    }
+    
+    .cookie-type.analytics {
+      background: rgba(59, 130, 246, 0.2);
+      color: #3b82f6;
+    }
+    
+    .cookie-type.marketing {
+      background: rgba(245, 158, 11, 0.2);
+      color: #f59e0b;
+    }
+    
+    @media (max-width: 768px) {
+      .legal-content {
+        padding: 2rem 1.5rem;
+      }
+      
+      .legal-header h1 {
+        font-size: 2rem;
+      }
+      
+      th, td {
+        padding: 0.75rem;
+        font-size: 0.8rem;
+      }
+      
+      .table-container {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="legal-page">
+    <div class="legal-container">
+      <a href="index.html" class="back-link">
+        ← Volver a la web
+      </a>
+      
+      <div class="legal-header">
+        <h1>Política de Cookies</h1>
+        <p>Última actualización: 9 de diciembre de 2025</p>
+      </div>
+      
+      <div class="legal-content">
+        <h2>1. ¿Qué son las Cookies?</h2>
+        <p>Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo (ordenador, tablet o móvil) cuando visitas nuestro sitio web. Las cookies permiten que el sitio web recuerde tus acciones y preferencias (como inicio de sesión, idioma, tamaño de fuente y otras preferencias de visualización) durante un período de tiempo, para que no tengas que volver a configurarlas cada vez que regreses al sitio o navegues de una página a otra.</p>
+        
+        <h2>2. ¿Qué Tipos de Cookies Utilizamos?</h2>
+        <p>En nuestro sitio web utilizamos diferentes tipos de cookies según su finalidad:</p>
+        
+        <h3>2.1. Según su Finalidad</h3>
+        
+        <h4>Cookies Técnicas o Necesarias</h4>
+        <p>Son imprescindibles para el correcto funcionamiento del sitio web. Permiten la navegación y el uso de las diferentes opciones o servicios que existen en ella. Sin estas cookies, algunas funcionalidades del sitio web no estarían disponibles.</p>
+        
+        <h4>Cookies de Análisis o Medición</h4>
+        <p>Permiten cuantificar el número de usuarios y realizar análisis estadísticos del uso que hacen los usuarios de nuestros servicios. Para ello analizamos tu navegación en nuestra web con el fin de mejorar la oferta de productos o servicios que te ofrecemos.</p>
+        
+        <h4>Cookies de Personalización</h4>
+        <p>Permiten recordar información para que accedas al servicio con determinadas características que pueden diferenciar tu experiencia de la de otros usuarios, como, por ejemplo, el idioma.</p>
+        
+        <h4>Cookies de Publicidad Comportamental</h4>
+        <p>Permiten la gestión eficaz de los espacios publicitarios que se incluyen en el sitio web, así como almacenar información del comportamiento de los usuarios obtenida a través de la observación continuada de sus hábitos de navegación.</p>
+        
+        <h3>2.2. Según su Duración</h3>
+        
+        <h4>Cookies de Sesión</h4>
+        <p>Son cookies temporales que permanecen en el archivo de cookies de tu navegador hasta que abandonas la página web, por lo que ninguna queda registrada en el disco duro de tu dispositivo.</p>
+        
+        <h4>Cookies Persistentes</h4>
+        <p>Son almacenadas en el disco duro y nuestra web las lee cada vez que realizas una nueva visita. Tienen una fecha de caducidad determinada. Pasado ese tiempo, la cookie deja de funcionar.</p>
+        
+        <h3>2.3. Según su Titular</h3>
+        
+        <h4>Cookies Propias</h4>
+        <p>Son aquellas que se envían a tu equipo desde nuestros propios equipos o dominios y desde el que prestamos el servicio que solicitas.</p>
+        
+        <h4>Cookies de Terceros</h4>
+        <p>Son aquellas que se envían a tu equipo desde un equipo o dominio que no es gestionado por nosotros, sino por otra entidad colaboradora.</p>
+        
+        <h2>3. Cookies Que Utilizamos en Kalion One</h2>
+        <p>A continuación, detallamos las cookies que utilizamos en nuestro sitio web:</p>
+        
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Tipo</th>
+                <th>Duración</th>
+                <th>Finalidad</th>
+                <th>Titular</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>kalion_language</strong></td>
+                <td><span class="cookie-type technical">Técnica</span></td>
+                <td>Persistente (1 año)</td>
+                <td>Almacena el idioma seleccionado por el usuario (ES/EN)</td>
+                <td>Kalion One</td>
+              </tr>
+              <tr>
+                <td><strong>kalion_speech_bubble_closed</strong></td>
+                <td><span class="cookie-type technical">Técnica</span></td>
+                <td>Persistente (1 año)</td>
+                <td>Recuerda si el usuario ha cerrado el bocadillo del chatbot</td>
+                <td>Kalion One</td>
+              </tr>
+              <tr>
+                <td><strong>kalion_chat_session</strong></td>
+                <td><span class="cookie-type technical">Técnica</span></td>
+                <td>Sesión</td>
+                <td>Mantiene la sesión activa del chatbot durante la navegación</td>
+                <td>Kalion One</td>
+              </tr>
+              <tr>
+                <td><strong>kalion_newsletter_shown</strong></td>
+                <td><span class="cookie-type technical">Técnica</span></td>
+                <td>Persistente (30 días)</td>
+                <td>Controla si se ha mostrado el popup de newsletter</td>
+                <td>Kalion One</td>
+              </tr>
+              <tr>
+                <td><strong>_ga</strong></td>
+                <td><span class="cookie-type analytics">Analítica</span></td>
+                <td>Persistente (2 años)</td>
+                <td>Registra un ID único para generar datos estadísticos sobre el uso del sitio web</td>
+                <td>Google Analytics</td>
+              </tr>
+              <tr>
+                <td><strong>_gid</strong></td>
+                <td><span class="cookie-type analytics">Analítica</span></td>
+                <td>Persistente (24 horas)</td>
+                <td>Registra un ID único para generar datos estadísticos sobre el uso del sitio web</td>
+                <td>Google Analytics</td>
+              </tr>
+              <tr>
+                <td><strong>_gat</strong></td>
+                <td><span class="cookie-type analytics">Analítica</span></td>
+                <td>Persistente (1 minuto)</td>
+                <td>Utilizada por Google Analytics para controlar la tasa de peticiones</td>
+                <td>Google Analytics</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="info-box">
+          <p><strong>Nota importante:</strong> Esta lista puede actualizarse periódicamente para reflejar cambios en las cookies utilizadas. Te recomendamos revisar esta política regularmente.</p>
+        </div>
+        
+        <h2>4. Cookies de Terceros</h2>
+        <p>Nuestro sitio web puede utilizar cookies de terceros para mejorar la funcionalidad y el análisis. A continuación, se detallan los servicios de terceros que pueden instalar cookies:</p>
+        
+        <h3>4.1. Google Analytics</h3>
+        <p>Utilizamos Google Analytics para analizar el uso de nuestro sitio web. Google Analytics recopila información anónima sobre cómo los visitantes utilizan el sitio.</p>
+        <ul>
+          <li><strong>Finalidad:</strong> Análisis estadístico del tráfico web</li>
+          <li><strong>Más información:</strong> <a href="https://policies.google.com/privacy" target="_blank">Política de Privacidad de Google</a></li>
+          <li><strong>Desactivación:</strong> <a href="https://tools.google.com/dlpage/gaoptout" target="_blank">Plugin de exclusión de Google Analytics</a></li>
+        </ul>
+        
+        <h3>4.2. Redes Sociales</h3>
+        <p>Si compartes contenido de nuestro sitio web en redes sociales, estas plataformas pueden instalar sus propias cookies:</p>
+        <ul>
+          <li><strong>Instagram:</strong> <a href="https://help.instagram.com/1896641480634370" target="_blank">Política de Cookies</a></li>
+          <li><strong>TikTok:</strong> <a href="https://www.tiktok.com/legal/cookie-policy" target="_blank">Política de Cookies</a></li>
+          <li><strong>Facebook:</strong> <a href="https://www.facebook.com/policies/cookies/" target="_blank">Política de Cookies</a></li>
+        </ul>
+        
+        <h3>4.3. N8N (Chatbot)</h3>
+        <p>Nuestro chatbot está gestionado por N8N, que puede utilizar cookies para mantener la sesión de conversación.</p>
+        <ul>
+          <li><strong>Finalidad:</strong> Mantener el contexto de la conversación</li>
+          <li><strong>Más información:</strong> <a href="https://n8n.io/legal/privacy" target="_blank">Política de Privacidad de N8N</a></li>
+        </ul>
+        
+        <h2>5. ¿Cómo Puedes Gestionar las Cookies?</h2>
+        <p>Tienes varias opciones para gestionar las cookies. Cualquier configuración que realices puede alterar tu experiencia de navegación y el funcionamiento que requieren el uso de cookies.</p>
+        
+        <h3>5.1. Aceptar o Rechazar Cookies</h3>
+        <p>Al acceder por primera vez a nuestro sitio web, se te mostrará un banner informativo sobre el uso de cookies, donde podrás:</p>
+        <ul>
+          <li><strong>Aceptar todas las cookies:</strong> Autorizas el uso de todas las cookies descritas en esta política</li>
+          <li><strong>Configurar cookies:</strong> Puedes seleccionar qué tipos de cookies deseas permitir</li>
+          <li><strong>Rechazar cookies no esenciales:</strong> Solo se utilizarán las cookies técnicas necesarias para el funcionamiento básico del sitio</li>
+        </ul>
+        
+        <h3>5.2. Configuración del Navegador</h3>
+        <p>Puedes configurar tu navegador para aceptar o rechazar por defecto todas las cookies o para recibir un aviso en pantalla de la recepción de cada cookie y decidir en ese momento su implantación o no en tu disco duro.</p>
+        
+        <p>Te indicamos los enlaces donde te explicarán cómo puedes configurar las cookies en los principales navegadores:</p>
+        
+        <ul>
+          <li><strong>Chrome:</strong> <a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank">Configuración de Cookies en Chrome</a></li>
+          <li><strong>Firefox:</strong> <a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank">Configuración de Cookies en Firefox</a></li>
+          <li><strong>Safari:</strong> <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank">Configuración de Cookies en Safari</a></li>
+          <li><strong>Edge:</strong> <a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank">Configuración de Cookies en Edge</a></li>
+          <li><strong>Opera:</strong> <a href="https://help.opera.com/en/latest/web-preferences/#cookies" target="_blank">Configuración de Cookies en Opera</a></li>
+        </ul>
+        
+        <h3>5.3. Herramientas de Terceros</h3>
+        <p>También puedes utilizar herramientas de terceros para gestionar las cookies, como:</p>
+        <ul>
+          <li><a href="https://www.ghostery.com/" target="_blank">Ghostery</a></li>
+          <li><a href="https://www.youronlinechoices.com/es/" target="_blank">Your Online Choices</a></li>
+        </ul>
+        
+        <div class="info-box">
+          <p><strong>Importante:</strong> Si decides deshabilitar las cookies, es posible que algunas áreas de nuestro sitio web no funcionen correctamente o que tu experiencia de navegación se vea afectada.</p>
+        </div>
+        
+        <h2>6. Cookies Estrictamente Necesarias</h2>
+        <p>Las cookies técnicas o estrictamente necesarias son esenciales para que puedas navegar por nuestro sitio web y utilizar sus funciones básicas. Estas cookies no pueden ser desactivadas sin afectar al funcionamiento del sitio.</p>
+        
+        <p>Ejemplos de uso de cookies estrictamente necesarias:</p>
+        <ul>
+          <li>Recordar el idioma seleccionado</li>
+          <li>Mantener tu sesión activa mientras navegas</li>
+          <li>Permitir el funcionamiento del chatbot</li>
+          <li>Controlar la visualización de avisos importantes</li>
+        </ul>
+        
+        <h2>7. Actualizaciones de la Política de Cookies</h2>
+        <p>Kalion One puede modificar esta Política de Cookies en función de exigencias legislativas, reglamentarias, o con la finalidad de adaptar dicha política a las instrucciones dictadas por la Agencia Española de Protección de Datos.</p>
+        
+        <p>Cuando se produzcan cambios significativos en esta Política de Cookies, se comunicarán a los usuarios bien mediante un aviso informativo en nuestro sitio web, bien a través de correo electrónico a los usuarios registrados.</p>
+        
+        <h2>8. Más Información sobre las Cookies</h2>
+        <p>Puedes obtener más información sobre la publicidad online basada en el comportamiento y la privacidad online en los siguientes enlaces:</p>
+        
+        <ul>
+          <li><a href="http://www.youronlinechoices.com/es/" target="_blank">Your Online Choices</a></li>
+          <li><a href="https://www.agpd.es/" target="_blank">Agencia Española de Protección de Datos</a></li>
+          <li><a href="https://ec.europa.eu/info/law/law-topic/data-protection_es" target="_blank">Comisión Europea - Protección de Datos</a></li>
+        </ul>
+        
+        <h2>9. Contacto</h2>
+        <p>Si tienes dudas sobre esta Política de Cookies, puedes contactar con nosotros:</p>
+        
+        <div class="info-box">
+          <p><strong>Email:</strong> info@kalionone.es</p>
+          <p><strong>Teléfono:</strong> +34 659 821 895</p>
+        </div>
+        
+        <p>También puedes consultar nuestra <a href="politica-privacidad.html">Política de Privacidad</a> para obtener más información sobre cómo tratamos tus datos personales.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

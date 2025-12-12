@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Kalion Bot - Chat</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0b1020;
+      color: white;
+      height: 100%;
+      min-height: -webkit-fill-available;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+    }
+
+    /* Header */
+    .chat-header {
+      background: linear-gradient(135deg, #6366f1, #5b21b6);
+      padding: max(env(safe-area-inset-top), 16px) 16px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 100;
+    }
+
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.3);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .back-btn:active {
+      background: rgba(0, 0, 0, 0.5);
+      transform: scale(0.9);
+    }
+
+    .back-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+
+    .chat-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .chat-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .chat-header-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-title {
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .chat-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      margin: 2px 0 0;
+    }
+
+    /* Messages */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 20px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      max-height: calc(100vh - 320px);
+      min-height: 300px;
+    }
+
+    .chat-message {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      animation: slideIn 0.3s ease;
+    }
+
+    .chat-message.user {
+      flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .message-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .message-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .chat-message.user .message-content {
+      align-items: flex-end;
+    }
+
+    .message-bubble {
+      padding: 12px 16px;
+      border-radius: 18px;
+      max-width: 80%;
+      word-wrap: break-word;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .message-bubble.bot {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: white;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message-bubble.user {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message-time {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 4px;
+      padding: 0 4px;
+    }
+
+    /* Typing indicator */
+    .typing-indicator {
+      display: none;
+    }
+
+    .typing-indicator.show {
+      display: flex;
+    }
+
+    .typing-dots {
+      display: flex;
+      gap: 6px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 18px;
+      border-bottom-left-radius: 4px;
+      width: fit-content;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6366f1;
+      animation: typingBounce 1.4s infinite;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+      }
+      30% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Welcome message */
+    .welcome-message {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .welcome-message h4 {
+      color: #a78bfa;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .welcome-message p {
+      color: #d1d5db;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Quick replies */
+    .quick-replies-section {
+      padding: 12px 16px;
+      background: #111827;
+      flex-shrink: 0;
+      border-top: 1px solid rgba(99, 102, 241, 0.1);
+    }
+
+    .quick-replies-title {
+      color: #9ca3af;
+      font-size: 13px;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-reply-btn {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #c4b5fd;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .quick-reply-btn:active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3));
+      transform: scale(0.95);
+    }
+
+    .quick-reply-icon {
+      font-size: 16px;
+    }
+
+    /* Input area */
+    .chat-input-area {
+      padding: 16px;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      background: linear-gradient(to top, #0b1020, rgba(11, 16, 32, 0.98));
+      border-top: 1px solid rgba(99, 102, 241, 0.2);
+      flex-shrink: 0;
+      position: sticky;
+      bottom: 0;
+      z-index: 99;
+      min-height: 80px;
+    }
+
+    .chat-input-wrapper {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: #1f2937;
+      border: 2px solid rgba(99, 102, 241, 0.5);
+      border-radius: 24px;
+      padding: 14px 18px;
+      color: white;
+      font-size: 16px;
+      resize: none;
+      min-height: 52px;
+      max-height: 120px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+    }
+
+    .chat-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .chat-input::placeholder {
+      color: #6b7280;
+    }
+    
+    .chat-input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .chat-send-btn {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      min-height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+
+    .chat-send-btn:active {
+      transform: scale(0.9);
+    }
+
+    .chat-send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .chat-send-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    /* Animations */
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scrollbar */
+    .chat-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.3);
+      border-radius: 3px;
+    }
+
+    /* iOS safe area fix */
+    @supports(padding: max(0px)) {
+      body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+
+      .chat-messages {
+        max-height: calc(100vh - 340px);
+        min-height: 250px;
+        padding: 16px;
+      }
+
+      .message-bubble {
+        max-width: 85%;
+      }
+
+      .chat-input-area {
+        padding: 14px;
+        padding-bottom: max(14px, env(safe-area-inset-bottom));
+        min-height: 90px;
+      }
+
+      .quick-replies-section {
+        padding: 10px 12px;
+        max-height: 150px;
+        overflow-y: auto;
+      }
+
+      .chat-input {
+        min-height: 54px;
+        font-size: 16px;
+        padding: 15px 18px;
+        border-width: 2px;
+      }
+
+      .chat-send-btn {
+        width: 54px;
+        height: 54px;
+        min-width: 54px;
+        min-height: 54px;
+      }
+
+      .chat-send-btn svg {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .chat-messages {
+        max-height: calc(100vh - 350px);
+        min-height: 200px;
+      }
+      
+      .chat-input-area {
+        padding: 12px;
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="chat-header">
+    <button class="back-btn" id="backBtn" aria-label="Volver">
+      <svg viewBox="0 0 24 24">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+      </svg>
+    </button>
+    <div class="chat-avatar">
+      <img src="images/k1_morado.png" alt="Kalion Bot">
+    </div>
+    <div class="chat-header-info">
+      <div class="chat-title">Kalion Bot</div>
+      <div class="chat-subtitle">Asistente virtual inteligente</div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-messages" id="chatMessages">
+    <div class="welcome-message">
+      <h4>👋 ¡Hola! Soy Kalion Bot</h4>
+      <p>Estoy aquí para ayudarte con información sobre nuestros servicios de automatización y digitalización. ¿En qué puedo ayudarte hoy?</p>
+    </div>
+
+    <!-- Typing indicator -->
+    <div class="chat-message bot typing-indicator" id="typingIndicator">
+      <div class="message-avatar bot">
+        <img src="images/k1_morado.png" alt="Kalion">
+      </div>
+      <div class="typing-dots">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Replies -->
+  <div class="quick-replies-section" id="quickRepliesSection">
+    <div class="quick-replies-title">Respuestas rápidas:</div>
+    <div class="quick-replies" id="quickReplies">
+      <button class="quick-reply-btn" data-message="¿Qué servicios ofrecéis?">
+        <span class="quick-reply-icon">💼</span>
+        <span>Servicios</span>
+      </button>
+      <button class="quick-reply-btn" data-message="¿Cómo funciona el proceso?">
+        <span class="quick-reply-icon">⚙️</span>
+        <span>Proceso</span>
+      </button>
+      <button class="quick-reply-btn" data-message="Quiero agendar una llamada">
+        <span class="quick-reply-icon">📅</span>
+        <span>Agendar llamada</span>
+      </button>
+      <button class="quick-reply-btn" data-message="¿Cuáles son los precios?">
+        <span class="quick-reply-icon">💰</span>
+        <span>Precios</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Input Area -->
+  <div class="chat-input-area" id="chatInputArea">
+    <div class="chat-input-wrapper">
+      <textarea 
+        class="chat-input" 
+        id="chatInput" 
+        placeholder="Escribe tu mensaje..."
+        rows="1"
+      ></textarea>
+      <button class="chat-send-btn" id="chatSendBtn" aria-label="Enviar">
+        <svg viewBox="0 0 24 24">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      webhookUrl: 'https://kalionone-n8n.up.railway.app/webhook/b85f6ae9-6862-4e4b-8d72-6f38e7a2fe15/chat',
+    };
+
+    const backBtn = document.getElementById('backBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const quickRepliesSection = document.getElementById('quickRepliesSection');
+    const quickReplies = document.getElementById('quickReplies');
+    const chatInputArea = document.getElementById('chatInputArea');
+
+    let sessionId = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    let isProcessing = false;
+
+    console.log('🤖 Chat bot inicializado');
+    console.log('📝 Session ID:', sessionId);
+
+    // Fix para iOS keyboard
+    let lastScrollTop = 0;
+    
+    // Mantener el input visible cuando aparece el teclado
+    chatInput.addEventListener('focus', function(e) {
+      console.log('⌨️ Input enfocado');
+      
+      // Scroll suave al input
+      setTimeout(() => {
+        chatInputArea.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }, 300);
+    });
+
+    chatInput.addEventListener('blur', function() {
+      console.log('⌨️ Input desenfocado');
+      // Restaurar scroll
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+      }, 100);
+    });
+
+    // Fix para que siempre se pueda escribir
+    chatInputArea.addEventListener('touchstart', function(e) {
+      if (e.target === chatInputArea || e.target === chatInput) {
+        chatInput.focus();
+      }
+    }, { passive: true });
+
+    // Volver a la página principal
+    backBtn.addEventListener('click', () => {
+      console.log('👈 Botón volver presionado');
+      window.close();
+      setTimeout(() => {
+        if (!window.closed) {
+          console.log('↩️ Redirigiendo a index.html');
+          window.location.href = 'index.html';
+        }
+      }, 100);
+    });
+
+    // Auto-resize textarea
+    chatInput.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+    });
+
+    // Quick replies
+    quickReplies.addEventListener('click', (e) => {
+      const btn = e.target.closest('.quick-reply-btn');
+      if (btn && !isProcessing) {
+        const message = btn.dataset.message;
+        console.log('⚡ Quick reply:', message);
+        sendMessage(message);
+      }
+    });
+
+    // Send message
+    chatSendBtn.addEventListener('click', () => {
+      if (!isProcessing) {
+        console.log('📤 Botón enviar clickeado');
+        sendMessage(chatInput.value);
+      }
+    });
+    
+    chatInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !isProcessing) {
+        e.preventDefault();
+        console.log('⏎ Enter presionado');
+        sendMessage(chatInput.value);
+      }
+    });
+
+    function addMessage(text, isUser = false) {
+      console.log(isUser ? '👤 Usuario:' : '🤖 Bot:', text);
+      
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `chat-message ${isUser ? 'user' : 'bot'}`;
+      
+      const time = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      
+      const botAvatar = !isUser ? `
+        <div class="message-avatar bot">
+          <img src="images/k1_morado.png" alt="Kalion">
+        </div>
+      ` : '';
+      
+      messageDiv.innerHTML = `
+        ${botAvatar}
+        <div class="message-content">
+          <div class="message-bubble ${isUser ? 'user' : 'bot'}">${text}</div>
+          <div class="message-time">${time}</div>
+        </div>
+      `;
+      
+      chatMessages.insertBefore(messageDiv, typingIndicator);
+      
+      setTimeout(() => {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 100);
+    }
+
+    function showTyping(show = true) {
+      typingIndicator.classList.toggle('show', show);
+      if (show) {
+        setTimeout(() => {
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 50);
+      }
+    }
+
+    function hideQuickReplies() {
+      quickRepliesSection.style.display = 'none';
+    }
+
+    async function sendMessage(message) {
+      if (!message || !message.trim() || isProcessing) {
+        console.log('⚠️ Mensaje vacío o procesando, ignorado');
+        return;
+      }
+
+      console.log('📨 Enviando mensaje:', message);
+      
+      isProcessing = true;
+      chatSendBtn.disabled = true;
+      chatInput.disabled = true;
+      
+      hideQuickReplies();
+      addMessage(message, true);
+      chatInput.value = '';
+      chatInput.style.height = 'auto';
+      chatInput.blur(); // Cerrar teclado en móvil
+      showTyping(true);
+
+      const payload = {
+        action: 'sendMessage',
+        sessionId: sessionId,
+        chatInput: message,
+      };
+
+      console.log('📦 Payload:', JSON.stringify(payload, null, 2));
+
+      try {
+        console.log('🌐 Haciendo fetch a:', CONFIG.webhookUrl);
+        
+        const response = await fetch(CONFIG.webhookUrl, {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        console.log('📡 Response status:', response.status);
+        console.log('📡 Response ok:', response.ok);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error('❌ Error response:', errorText);
+          throw new Error(`Error ${response.status}: ${errorText}`);
+        }
+
+        const data = await response.json();
+        console.log('✅ Response data:', data);
+        
+        showTyping(false);
+
+        const botResponse = data.output || data.message || '¡Gracias por tu mensaje! Estoy procesando tu solicitud.';
+        addMessage(botResponse, false);
+
+      } catch (error) {
+        console.error('❌ Error completo:', error);
+        
+        showTyping(false);
+        
+        let errorMsg = 'Lo siento, ha ocurrido un error de conexión. ';
+        
+        if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
+          errorMsg += 'No se pudo conectar con el servidor. Por favor, verifica tu conexión a internet.';
+        } else if (error.message.includes('404')) {
+          errorMsg += 'El servicio no está disponible en este momento.';
+        } else {
+          errorMsg += 'Intenta de nuevo en unos momentos.';
+        }
+        
+        addMessage(errorMsg, false);
+      } finally {
+        isProcessing = false;
+        chatSendBtn.disabled = false;
+        chatInput.disabled = false;
+        
+        // Refocus si no estaba el teclado
+        setTimeout(() => {
+          chatInput.focus();
+        }, 100);
+      }
+    }
+
+    // Focus input on load
+    window.addEventListener('load', () => {
+      console.log('✅ Página cargada');
+      setTimeout(() => {
+        chatInput.focus();
+        console.log('⌨️ Input enfocado automáticamente');
+      }, 300);
+    });
+
+    // Prevenir que la página se mueva al enfocar
+    window.addEventListener('resize', () => {
+      if (document.activeElement === chatInput) {
+        setTimeout(() => {
+          chatInputArea.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }, 100);
+      }
+    });
+
+    // Test al cargar
+    console.log('🧪 Test elementos:');
+    console.log('  chatInput:', chatInput ? '✅' : '❌');
+    console.log('  chatSendBtn:', chatSendBtn ? '✅' : '❌');
+    console.log('  quickReplies:', quickReplies ? '✅' : '❌');
+  </script>
+</body>
+</html>
